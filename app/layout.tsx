@@ -4,10 +4,18 @@ import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./globals.css";
 import { site } from "@/content/site";
 
+const name = `${site.firstName} ${site.lastName}`;
+
+// Vercel sets this to the site's main address, so links follow your own domain once it is connected.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "aradhyasomani.vercel.app";
+
+// The picture shown when the link is shared is app/opengraph-image.jpg (1200 x 630).
 export const metadata: Metadata = {
-  title: `${site.firstName} ${site.lastName}`,
+  metadataBase: new URL(`https://${host}`),
+  title: name,
   description: site.description,
-  openGraph: { title: `${site.firstName} ${site.lastName}`, description: site.description, type: "website" },
+  openGraph: { title: name, description: site.description, type: "website", url: "/", siteName: name },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#131316", colorScheme: "dark" };
